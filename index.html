@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 温馨小站 ✨</title>
+    <style>
+        :root {
+            --bg: #FFFBE6;
+            --card-bg: #FFFEFA;
+            --yellow-light: #FFF9D2;
+            --yellow: #FFE082;
+            --yellow-dark: #F9C74F;
+            --brown: #5D4037;
+            --brown-light: #8D6E63;
+            --green-soft: #C8E6C9;
+            --red-soft: #FFCDD2;
+            --orange-soft: #FFCC80;
+            --pink-soft: #F8BBD0;
+            --white: #FFFEFA;
+            --shadow: 0 6px 24px rgba(139, 119, 80, 0.12);
+            --shadow-hover: 0 10px 32px rgba(139, 119, 80, 0.18);
+            --radius: 22px;
+            --radius-sm: 14px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-stack: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Hiragino Sans GB', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(255, 224, 130, 0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 75%, rgba(255, 204, 128, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 249, 210, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 25% 60%, rgba(255, 183, 128, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 72% 30%, rgba(255, 224, 160, 0.15) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--brown);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ============ 背景浮动装饰 ============ */
+        .bg-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+            animation: floatAround 18s ease-in-out infinite;
+        }
+        .bg-decoration:nth-child(1) {
+            top: 8%;
+            left: 6%;
+            animation-delay: 0s;
+            animation-duration: 16s;
+        }
+        .bg-decoration:nth-child(2) {
+            top: 14%;
+            right: 8%;
+            animation-delay: -5s;
+            animation-duration: 19s;
+        }
+        .bg-decoration:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: -9s;
+            animation-duration: 17s;
+        }
+        .bg-decoration:nth-child(4) {
+            bottom: 20%;
+            right: 7%;
+            animation-delay: -3s;
+            animation-duration: 20s;
+        }
+        .bg-decoration:nth-child(5) {
+            top: 45%;
+            left: 3%;
+            animation-delay: -7s;
+            animation-duration: 15s;
+        }
+        .bg-decoration:nth-child(6) {
+            top: 50%;
+            right: 4%;
+            animation-delay: -11s;
+            animation-duration: 18s;
+        }
+
+        @keyframes floatAround {
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(14px, -18px) rotate(3deg) scale(1.08);
+            }
+            50% {
+                transform: translate(-8px, -28px) rotate(-2deg) scale(0.94);
+            }
+            75% {
+                transform: translate(-16px, -6px) rotate(2deg) scale(1.05);
+            }
+        }
+
+        /* ============ 主容器 ============ */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            min-height: 520px;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: pageIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ============ 卡片 ============ */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 36px 28px 32px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            text-align: center;
+            position: relative;
+            border: 2px solid rgba(255, 224, 130, 0.3);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .card .card-illustration {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card h2 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--brown);
+            letter-spacing: 0.03em;
+        }
+        .card .subtitle {
+            font-size: 0.95rem;
+            color: var(--brown-light);
+            margin-bottom: 20px;
+            letter-spacing: 0.04em;
+        }
+
+        /* ============ 日期输入 ============ */
+        .date-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+        .date-input-wrapper input[type="date"] {
+            width: 100%;
+            max-width: 280px;
+            padding: 14px 18px;
+            border: 2.5px solid #FDE68A;
+            border-radius: var(--radius-sm);
+            font-size: 1.1rem;
+            font-family: var(--font-stack);
+            background: #FFFEF7;
+            color: var(--brown);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            letter-spacing: 0.04em;
+        }
+        .date-input-wrapper input[type="date"]:focus {
+            border-color: var(--yellow-dark);
+            box-shadow: 0 0 0 8px rgba(255, 224, 130, 0.2);
+            background: #FFFEF9;
+        }
+        .date-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(60%) sepia(30%) saturate(500%) hue-rotate(10deg);
+            transform: scale(1.2);
+        }
+
+        /* ============ 按钮 ============ */
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: var(--font-stack);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--brown);
+            box-shadow: 0 4px 16px rgba(249, 199, 79, 0.35);
+        }
+        .btn-primary:hover {
+            background: #FFD54F;
+            box-shadow: 0 6px 22px rgba(249, 199, 79, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(249, 199, 79, 0.3);
+            transition: 0.12s ease;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2.5px solid #FDE68A;
+            color: var(--brown);
+        }
+        .btn-outline:hover {
+            background: #FFFEF7;
+            border-color: var(--yellow-dark);
+            box-shadow: 0 4px 14px rgba(255, 224, 130, 0.3);
+            transform: translateY(-2px);
+        }
+        .btn-outline:active {
+            transform: scale(0.96);
+            transition: 0.12s ease;
+        }
+        .btn-sm {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+            border-radius: 40px;
+        }
+
+        /* ============ 选项按钮 ============ */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin: 10px 0 16px;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2.5px solid #F5E6C8;
+            background: #FFFEF9;
+            color: var(--brown);
+            text-align: center;
+            font-family: var(--font-stack);
+            position: relative;
+        }
+        .option-btn:hover {
+            border-color: var(--yellow);
+            background: #FFFEF5;
+            box-shadow: 0 3px 12px rgba(255, 224, 130, 0.25);
+            transform: translateY(-1px);
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+            transition: 0.1s ease;
+        }
+        .option-btn.correct {
+            border-color: #81C784 !important;
+            background: #E8F5E9 !important;
+            color: #2E7D32 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 18px rgba(129, 199, 132, 0.35) !important;
+            animation: popCorrect 0.5s ease;
+        }
+        .option-btn.wrong {
+            border-color: #E57373 !important;
+            background: #FFEBEE !important;
+            color: #C62828 !important;
+            box-shadow: 0 4px 14px rgba(229, 115, 115, 0.3) !important;
+            animation: shake 0.5s ease;
+        }
+        .option-btn.highlight-correct {
+            border-color: #81C784 !important;
+            background: #E8F5E9 !important;
+            color: #2E7D32 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 0 6px rgba(129, 199, 132, 0.2) !important;
+        }
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .option-btn.disabled-highlight {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        @keyframes popCorrect {
+            0% {
+                transform: scale(1);
+            }
+            35% {
+                transform: scale(1.04);
+            }
+            70% {
+                transform: scale(0.97);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-5px);
+            }
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* ============ 反馈区 ============ */
+        .feedback-area {
+            margin-top: 8px;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .feedback-msg {
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 8px 18px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        .feedback-msg.success {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        .feedback-msg.info {
+            background: #FFF9D2;
+            color: #5D4037;
+        }
+
+        /* ============ 进度条 ============ */
+        .progress-bar-wrap {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #F5E6C8;
+            transition: var(--transition);
+        }
+        .progress-dot.done {
+            background: #FFE082;
+            box-shadow: 0 0 8px rgba(255, 224, 130, 0.6);
+        }
+        .progress-dot.current {
+            background: #F9C74F;
+            box-shadow: 0 0 12px rgba(249, 199, 79, 0.7);
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 8px rgba(249, 199, 79, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(249, 199, 79, 0.9);
+            }
+        }
+        .progress-label {
+            font-size: 0.8rem;
+            color: var(--brown-light);
+            letter-spacing: 0.05em;
+        }
+
+        /* ============ 生日祝福页 ============ */
+        .birthday-page .card {
+            padding: 40px 24px 36px;
+            border: 3px solid rgba(255, 183, 128, 0.35);
+            background: linear-gradient(180deg, #FFFEFA 0%, #FFFEF5 40%, #FFFBE6 100%);
+        }
+        .birthday-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #E65100;
+            margin: 8px 0 4px;
+            animation: titleGlow 2.5s ease-in-out infinite;
+        }
+        @keyframes titleGlow {
+            0%,
+            100% {
+                text-shadow: 0 0 12px rgba(255, 152, 0, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 28px rgba(255, 152, 0, 0.65), 0 0 50px rgba(255, 183, 77, 0.35);
+            }
+        }
+        .birthday-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--brown);
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+        .birthday-hearts {
+            font-size: 2rem;
+            animation: heartsFloat 2s ease-in-out infinite;
+        }
+        @keyframes heartsFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ============ 纸屑飘落 ============ */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-120px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg) scale(0.4);
+                opacity: 0;
+            }
+        }
+
+        /* ============ SVG 插画容器 ============ */
+        .illust-svg {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 18px 24px;
+                border-radius: 18px;
+            }
+            .card h2 {
+                font-size: 1.3rem;
+            }
+            .btn {
+                padding: 11px 24px;
+                font-size: 0.95rem;
+            }
+            .option-btn {
+                padding: 13px 16px;
+                font-size: 0.95rem;
+            }
+            .birthday-title {
+                font-size: 1.9rem;
+            }
+            .birthday-subtitle {
+                font-size: 1.1rem;
+            }
+            .bg-decoration {
+                opacity: 0.35;
+            }
+        }
+        @media (max-width: 360px) {
+            .card {
+                padding: 22px 14px 18px;
+            }
+            .card h2 {
+                font-size: 1.15rem;
+            }
+            .option-btn {
+                padding: 11px 14px;
+                font-size: 0.88rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 背景浮动装饰 ==================== -->
+    <div class="bg-decoration" aria-hidden="true">
+        <svg width="55" height="55" viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="27" cy="27" r="24" fill="#FFE082" opacity="0.5" />
+            <circle cx="27" cy="27" r="8" fill="#FFCC80" opacity="0.6" />
+            <line x1="27" y1="3" x2="27" y2="13" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="27" y1="41" x2="27" y2="51" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="3" y1="27" x2="13" y2="27" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="41" y1="27" x2="51" y2="27" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+    </div>
+    <div class="bg-decoration" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 3C20 3 23 13 30 16C23 19 20 29 20 29C20 29 17 19 10 16C17 13 20 3 20 3Z" fill="#FFCC80" opacity="0.55" />
+        </svg>
+    </div>
+    <div class="bg-decoration" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="24" cy="16" rx="14" ry="9" fill="#FFE082" opacity="0.5" />
+            <rect x="10" y="16" width="28" height="18" rx="4" fill="#FFF9D2" opacity="0.55" />
+            <line x1="16" y1="16" x2="16" y2="9" stroke="#F9C74F" stroke-width="2" stroke-linecap="round" />
+            <line x1="24" y1="16" x2="24" y2="7" stroke="#F9C74F" stroke-width="2" stroke-linecap="round" />
+            <line x1="32" y1="16" x2="32" y2="9" stroke="#F9C74F" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </div>
+    <div class="bg-decoration" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="16" fill="#FFE082" opacity="0.4" />
+            <path d="M14 21C14 21 17 26 21 28C25 26 28 21 28 21C28 16 24 13 21 16C18 13 14 16 14 21Z" fill="#FFAB91" opacity="0.5" />
+        </svg>
+    </div>
+    <div class="bg-decoration" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="6" fill="#FFF9D2" opacity="0.6" />
+            <circle cx="26" cy="10" r="6" fill="#FFF9D2" opacity="0.6" />
+            <circle cx="10" cy="26" r="6" fill="#FFF9D2" opacity="0.6" />
+            <circle cx="26" cy="26" r="6" fill="#FFF9D2" opacity="0.6" />
+        </svg>
+    </div>
+    <div class="bg-decoration" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 6C22 6 26 16 34 19C26 22 22 34 22 34C22 34 18 22 10 19C18 16 22 6 22 6Z" fill="#FFCC80" opacity="0.45" />
+        </svg>
+    </div>
+
+    <!-- ==================== 主容器 ==================== -->
+    <div class="app-container" id="appContainer">
+
+        <!-- ========== 页面0：日期输入 ========== -->
+        <div class="page active" id="page-date">
+            <div class="card">
+                <div class="card-illustration">
+                    <svg class="illust-svg" width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 小太阳 -->
+                        <circle cx="45" cy="45" r="22" fill="#FFE082" />
+                        <circle cx="45" cy="45" r="14" fill="#FFCC80" />
+                        <!-- 光芒 -->
+                        <line x1="45" y1="10" x2="45" y2="18" stroke="#F9C74F" stroke-width="3" stroke-linecap="round" />
+                        <line x1="45" y1="72" x2="45" y2="80" stroke="#F9C74F" stroke-width="3" stroke-linecap="round" />
+                        <line x1="10" y1="45" x2="18" y2="45" stroke="#F9C74F" stroke-width="3" stroke-linecap="round" />
+                        <line x1="72" y1="45" x2="80" y2="45" stroke="#F9C74F" stroke-width="3" stroke-linecap="round" />
+                        <line x1="20" y1="20" x2="26" y2="26" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="64" y1="64" x2="70" y2="70" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="64" y1="20" x2="70" y2="26" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="20" y1="64" x2="26" y2="70" stroke="#F9C74F" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- 笑脸 -->
+                        <circle cx="38" cy="42" r="3" fill="#5D4037" />
+                        <circle cx="52" cy="42" r="3" fill="#5D4037" />
+                        <path d="M38 52 Q45 60 52 52" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    </svg>
+                </div>
+                <h2>🌼 今天是个特别的日子</h2>
+                <p class="subtitle">请选择今日日期，开启温馨之旅~</p>
+                <div class="date-input-wrapper">
+                    <input type="date" id="dateInput" title="选择日期">
+                    <button class="btn btn-primary" id="btnDateConfirm" onclick="confirmDate()">
+                        ✨ 确认日期，开始吧 ✨
+                    </button>
+                </div>
+                <p style="font-size:0.78rem;color:#B8A088;margin-top:12px;letter-spacing:0.05em;">
+                    📅 轻轻一点，选个日期就好~
+                </p>
+            </div>
+        </div>
+
+        <!-- ========== 页面1：问题1 ========== -->
+        <div class="page" id="page-q1">
+            <div class="card">
+                <div class="progress-bar-wrap">
+                    <span class="progress-dot current"></span>
+                    <span class="progress-dot"></span>
+                    <span class="progress-dot"></span>
+                    <span class="progress-dot"></span>
+                    <span class="progress-label">第 1 / 4 题</span>
+                </div>
+                <div class="card-illustration">
+                    <svg class="illust-svg" width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 小蛋糕简笔画 -->
+                        <rect x="16" y="28" width="38" height="26" rx="6" fill="#FFE082" />
+                        <rect x="12" y="26" width="46" height="10" rx="4" fill="#FFCC80" />
+                        <circle cx="28" cy="20" r="8" fill="#FFAB91" opacity="0.7" />
+                        <circle cx="42" cy="18" r="7" fill="#FFAB91" opacity="0.7" />
+                        <circle cx="35" cy="12" r="9" fill="#FF8A65" opacity="0.65" />
+                        <rect x="32" y="4" width="6" height="10" rx="3" fill="#F9C74F" />
+                        <circle cx="35" cy="2" r="4" fill="#FFE082" />
+                        <!-- 蜡烛火焰 -->
+                        <ellipse cx="35" cy="2" rx="2.5" ry="5" fill="#FFCC80" opacity="0.8" />
+                    </svg>
+                </div>
+                <h2>📝 第一题</h2>
+                <p style="font-weight:600;margin-bottom:6px;font-size:1.1rem;">今年是我来到这个世界上的第：</p>
+                <div class="options-grid" id="options-q1">
+                    <button class="option-btn" data-value="A" onclick="selectOption('q1', 'A', 'B', this)">A 选项：18年</button>
+                    <button class="option-btn" data-value="B" onclick="selectOption('q1', 'B', 'B', this)">B 选项：48年</button>
+                    <button class="option-btn" data-value="C" onclick="selectOption('q1', 'C', 'B', this)">C 选项：88年</button>
+                </div>
+                <div class="feedback-area" id="feedback-q1"></div>
+            </div>
+        </div>
+
+        <!-- ========== 页面2：问题2 ========== -->
+        <div class="page" id="page-q2">
+            <div class="card">
+                <div class="progress-bar-wrap">
+                    <span class="progress-dot done"></span>
+                    <span class="progress-dot current"></span>
+                    <span class="progress-dot"></span>
+                    <span class="progress-dot"></span>
+                    <span class="progress-label">第 2 / 4 题</span>
+                </div>
+                <div class="card-illustration">
+                    <svg class="illust-svg" width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 小房子/家 -->
+                        <rect x="14" y="34" width="42" height="28" rx="4" fill="#FFE082" />
+                        <path d="M10 36L35 14L60 36" stroke="#F9C74F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFF9D2" />
+                        <rect x="28" y="46" width="14" height="16" rx="3" fill="#FFCC80" />
+                        <circle cx="38" cy="54" r="2" fill="#5D4037" />
+                        <rect x="18" y="40" width="8" height="8" rx="2" fill="#B3E5FC" opacity="0.6" />
+                    </svg>
+                </div>
+                <h2>📝 第二题</h2>
+                <p style="font-weight:600;margin-bottom:6px;font-size:1.1rem;">家里人最希望我：</p>
+                <div class="options-grid" id="options-q2">
+                    <button class="option-btn" data-value="A" onclick="selectOption('q2', 'A', 'A', this)">A 选项：身体健康</button>
+                    <button class="option-btn" data-value="B" onclick="selectOption('q2', 'B', 'A', this)">B 选项：财源滚滚</button>
+                    <button class="option-btn" data-value="C" onclick="selectOption('q2', 'C', 'A', this)">C 选项：人中龙凤</button>
+                </div>
+                <div class="feedback-area" id="feedback-q2"></div>
+            </div>
+        </div>
+
+        <!-- ========== 页面3：问题3 ========== -->
+        <div class="page" id="page-q3">
+            <div class="card">
+                <div class="progress-bar-wrap">
+                    <span class="progress-dot done"></span>
+                    <span class="progress-dot done"></span>
+                    <span class="progress-dot current"></span>
+                    <span class="progress-dot"></span>
+                    <span class="progress-label">第 3 / 4 题</span>
+                </div>
+                <div class="card-illustration">
+                    <svg class="illust-svg" width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 小花 -->
+                        <circle cx="35" cy="38" r="12" fill="#FFCC80" opacity="0.5" />
+                        <circle cx="23" cy="28" r="8" fill="#FFE082" />
+                        <circle cx="47" cy="28" r="8" fill="#FFE082" />
+                        <circle cx="23" cy="46" r="8" fill="#FFE082" />
+                        <circle cx="47" cy="46" r="8" fill="#FFE082" />
+                        <circle cx="35" cy="37" r="8" fill="#FFF9D2" />
+                        <line x1="35" y1="54" x2="35" y2="66" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round" />
+                        <path d="M30 60 Q35 56 40 60" stroke="#A5D6A7" stroke-width="2" stroke-linecap="round" fill="none" />
+                    </svg>
+                </div>
+                <h2>📝 第三题</h2>
+                <p style="font-weight:600;margin-bottom:6px;font-size:1.1rem;">我最想对自己说：</p>
+                <div class="options-grid" id="options-q3">
+                    <button class="option-btn" data-value="A" onclick="selectOption('q3', 'A', 'B', this)">A 选项：爱拼才会赢</button>
+                    <button class="option-btn" data-value="B" onclick="selectOption('q3', 'B', 'B', this)">B 选项：一路走来辛苦了</button>
+                    <button class="option-btn" data-value="C" onclick="selectOption('q3', 'C', 'B', this)">C 选项：再给娃挣点学费</button>
+                </div>
+                <div class="feedback-area" id="feedback-q3"></div>
+            </div>
+        </div>
+
+        <!-- ========== 页面4：问题4 ========== -->
+        <div class="page" id="page-q4">
+            <div class="card">
+                <div class="progress-bar-wrap">
+                    <span class="progress-dot done"></span>
+                    <span class="progress-dot done"></span>
+                    <span class="progress-dot done"></span>
+                    <span class="progress-dot current"></span>
+                    <span class="progress-label">第 4 / 4 题</span>
+                </div>
+                <div class="card-illustration">
+                    <svg class="illust-svg" width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 小马简笔画 -->
+                        <ellipse cx="38" cy="36" rx="18" ry="13" fill="#FFE082" />
+                        <circle cx="24" cy="24" r="9" fill="#FFCC80" />
+                        <circle cx="21" cy="21" r="3" fill="#5D4037" />
+                        <circle cx="21" cy="21" r="1.2" fill="#fff" />
+                        <ellipse cx="16" cy="18" rx="4" ry="2.5" fill="#FFAB91" opacity="0.6" />
+                        <path d="M16 18 L12 20" stroke="#FFAB91" stroke-width="1.5" stroke-linecap="round" />
+                        <rect x="50" y="30" width="10" height="5" rx="2.5" fill="#F9C74F" />
+                        <line x1="30" y1="50" x2="28" y2="62" stroke="#C9A87C" stroke-width="3" stroke-linecap="round" />
+                        <line x1="40" y1="50" x2="42" y2="62" stroke="#C9A87C" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2>📝 第四题</h2>
+                <p style="font-weight:600;margin-bottom:6px;font-size:1.1rem;">今年我的目标是：</p>
+                <div class="options-grid" id="options-q4">
+                    <button class="option-btn" data-value="A" onclick="selectOption('q4', 'A', 'A', this)">A 选项：少抽烟少喝酒</button>
+                    <button class="option-btn" data-value="B" onclick="selectOption('q4', 'B', 'A', this)">B 选项：赚它个一百万</button>
+                    <button class="option-btn" data-value="C" onclick="selectOption('q4', 'C', 'A', this)">C 选项：努力工作实现目标</button>
+                </div>
+                <div class="feedback-area" id="feedback-q4"></div>
+            </div>
+        </div>
+
+        <!-- ========== 页面5：生日祝福 ========== -->
+        <div class="page birthday-page" id="page-birthday">
+            <div class="card">
+                <div class="card-illustration">
+                    <svg class="illust-svg" width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 大蛋糕 -->
+                        <rect x="22" y="50" width="66" height="38" rx="8" fill="#FFE082" />
+                        <rect x="16" y="45" width="78" height="14" rx="5" fill="#FFCC80" />
+                        <rect x="14" y="40" width="82" height="10" rx="4" fill="#F9C74F" />
+                        <!-- 奶油装饰 -->
+                        <circle cx="30" cy="46" r="4" fill="#FFFEFA" opacity="0.8" />
+                        <circle cx="45" cy="43" r="4" fill="#FFFEFA" opacity="0.8" />
+                        <circle cx="55" cy="46" r="4" fill="#FFFEFA" opacity="0.8" />
+                        <circle cx="70" cy="43" r="4" fill="#FFFEFA" opacity="0.8" />
+                        <circle cx="85" cy="46" r="4" fill="#FFFEFA" opacity="0.8" />
+                        <!-- 蜡烛 -->
+                        <rect x="36" y="16" width="5" height="26" rx="2.5" fill="#FF8A65" />
+                        <rect x="52" y="10" width="5" height="32" rx="2.5" fill="#FFAB91" />
+                        <rect x="68" y="18" width="5" height="24" rx="2.5" fill="#FF8A65" />
+                        <!-- 火焰 -->
+                        <ellipse cx="38.5" cy="12" rx="4" ry="7" fill="#FFCC80" opacity="0.85" />
+                        <ellipse cx="54.5" cy="6" rx="4.5" ry="8" fill="#FFCC80" opacity="0.85" />
+                        <ellipse cx="70.5" cy="14" rx="4" ry="7" fill="#FFCC80" opacity="0.85" />
+                        <ellipse cx="38.5" cy="9" rx="2" ry="3.5" fill="#FFF9D2" />
+                        <ellipse cx="54.5" cy="3" rx="2.5" ry="4" fill="#FFF9D2" />
+                        <ellipse cx="70.5" cy="11" rx="2" ry="3.5" fill="#FFF9D2" />
+                        <!-- 小马装饰在蛋糕旁 -->
+                        <ellipse cx="98" cy="62" rx="10" ry="8" fill="#FFE082" opacity="0.7" />
+                        <circle cx="91" cy="55" r="5.5" fill="#FFCC80" opacity="0.7" />
+                        <circle cx="89" cy="53" r="1.8" fill="#5D4037" />
+                    </svg>
+                </div>
+                <div class="birthday-hearts">🎂🎉💛</div>
+                <h1 class="birthday-title">生日快乐</h1>
+                <p class="birthday-subtitle">亲爱的小马老爹 🐴</p>
+                <p style="font-size:1rem;color:var(--brown-light);margin-top:6px;letter-spacing:0.05em;line-height:1.7;">
+                    愿您健康平安，笑口常开<br>
+                    新的一岁，继续被爱包围 💛
+                </p>
+                <button class="btn btn-primary" style="margin-top:20px;" onclick="restartAll()">
+                    🔄 再来一次
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== 纸屑容器 ==================== -->
+    <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+    <script>
+        // ============ 状态管理 ============
+        const answeredQuestions = {
+            q1: false,
+            q2: false,
+            q3: false,
+            q4: false
+        };
+        let currentPage = 'date'; // date | q1 | q2 | q3 | q4 | birthday
+
+        // ============ 页面切换 ============
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+                // 重新触发入场动画
+                target.style.animation = 'none';
+                target.offsetHeight; // reflow
+                target.style.animation = 'pageIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+            }
+            currentPage = pageId;
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('appContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ============ 日期确认 ============
+        function confirmDate() {
+            const dateInput = document.getElementById('dateInput');
+            const dateValue = dateInput.value;
+            if (!dateValue) {
+                // 温柔提示
+                dateInput.style.borderColor = '#FFAB91';
+                dateInput.style.boxShadow = '0 0 0 8px rgba(255,171,145,0.2)';
+                dateInput.placeholder = '请先选择日期哦~';
+                setTimeout(() => {
+                    dateInput.style.borderColor = '#FDE68A';
+                    dateInput.style.boxShadow = '';
+                    dateInput.placeholder = '';
+                }, 1500);
+                dateInput.focus();
+                return;
+            }
+            // 日期格式正确，进入第一题
+            showPage('q1');
+        }
+
+        // 回车键确认日期
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('dateInput');
+            if (dateInput) {
+                dateInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        confirmDate();
+                    }
+                });
+            }
+            // 设置默认日期为今天（方便快速操作）
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateInput.value = yyyy + '-' + mm + '-' + dd;
+        });
+
+        // ============ 选择答案 ============
+        function selectOption(questionId, selectedValue, correctValue, clickedBtn) {
+            // 如果已经回答过，不允许再次选择
+            if (answeredQuestions[questionId]) return;
+
+            const feedbackArea = document.getElementById('feedback-' + questionId);
+            const optionsContainer = document.getElementById('options-' + questionId);
+            const allOptions = optionsContainer.querySelectorAll('.option-btn');
+
+            // 标记已回答
+            answeredQuestions[questionId] = true;
+
+            // 禁用所有选项
+            allOptions.forEach(btn => {
+                btn.classList.add('disabled');
+                btn.style.pointerEvents = 'none';
+            });
+
+            const isCorrect = (selectedValue === correctValue);
+
+            if (isCorrect) {
+                // 正确：标记正确选项
+                clickedBtn.classList.add('correct');
+                // 显示成功反馈
+                feedbackArea.innerHTML = `
+                    <span class="feedback-msg success">✅ 回答正确！太棒啦~</span>
+                    <button class="btn btn-primary btn-sm" onclick="goToNext('${questionId}')">
+                        进入下一题 ➡️
+                    </button>
+                `;
+                // 轻触发正确音效般的视觉反馈
+                clickedBtn.style.transform = 'scale(1.03)';
+                setTimeout(() => { clickedBtn.style.transform = ''; }, 300);
+            } else {
+                // 错误：标记选错的按钮
+                clickedBtn.classList.add('wrong');
+                // 高亮正确答案
+                allOptions.forEach(btn => {
+                    if (btn.getAttribute('data-value') === correctValue) {
+                        btn.classList.add('highlight-correct');
+                    }
+                });
+                // 显示反馈
+                const correctLabel = getOptionLabel(questionId, correctValue);
+                feedbackArea.innerHTML = `
+                    <span class="feedback-msg info">💡 正确答案是：<strong>${correctValue} 选项：${correctLabel}</strong></span>
+                    <button class="btn btn-primary btn-sm" onclick="goToNext('${questionId}')">
+                        明白了，下一题 ➡️
+                    </button>
+                `;
+            }
+        }
+
+        // ============ 获取选项标签文本 ============
+        function getOptionLabel(questionId, value) {
+            const labels = {
+                q1: { A: '18年', B: '48年', C: '88年' },
+                q2: { A: '身体健康', B: '财源滚滚', C: '人中龙凤' },
+                q3: { A: '爱拼才会赢', B: '一路走来辛苦了', C: '再给娃挣点学费' },
+                q4: { A: '少抽烟少喝酒', B: '赚它个一百万', C: '努力工作实现目标' },
+            };
+            return labels[questionId] ? labels[questionId][value] || '' : '';
+        }
+
+        // ============ 进入下一题 ============
+        function goToNext(currentQuestionId) {
+            const nextMap = {
+                'q1': 'q2',
+                'q2': 'q3',
+                'q3': 'q4',
+                'q4': 'birthday',
+            };
+            const nextPage = nextMap[currentQuestionId];
+            if (nextPage) {
+                if (nextPage === 'birthday') {
+                    // 进入生日页面，触发纸屑效果
+                    showPage('birthday');
+                    launchConfetti();
+                } else {
+                    showPage(nextPage);
+                }
+            }
+        }
+
+        // ============ 纸屑效果 ============ 
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = [
+                '#FFE082', '#FFCC80', '#FFAB91', '#F9C74F', '#FFD54F',
+                '#FFECB3', '#FFF9D2', '#FFB74D', '#FF8A65', '#FFE0B2',
+                '#FFCCBC', '#FFF3E0', '#FFE57F', '#FFD180', '#FFAB40',
+            ];
+            const shapes = ['circle', 'square', 'star', 'heart'];
+
+            const fragment = document.createDocumentFragment();
+            const pieceCount = 80;
+
+            for (let i = 0; i < pieceCount; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const size = Math.random() * 10 + 6;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 2.5;
+                const duration = Math.random() * 2.5 + 2.5;
+                const rotationStart = Math.random() * 360;
+
+                piece.style.cssText = `
+                    left: ${left}%;
+                    top: -${size + Math.random() * 30}px;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: ${color};
+                    border-radius: ${shape === 'circle' ? '50%' : shape === 'heart' ? '50% 50% 0 50%' : shape === 'star' ? '2px' : '3px'};
+                    animation-delay: ${delay}s;
+                    animation-duration: ${duration}s;
+                    transform: rotate(${rotationStart}deg);
+                    opacity: ${Math.random() * 0.5 + 0.5};
+                `;
+                // 心形特殊处理
+                if (shape === 'heart') {
+                    piece.style.borderRadius = '50% 50% 0 50%';
+                    piece.style.transform = `rotate(${rotationStart}deg) rotate(-45deg)`;
+                }
+                fragment.appendChild(piece);
+            }
+            container.appendChild(fragment);
+
+            // 清理纸屑
+            const maxDuration = 5.5; // 最大动画时长 + 最大延迟
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, maxDuration * 1000);
+        }
+
+        // ============ 重新开始 ============
+        function restartAll() {
+            // 重置状态
+            answeredQuestions.q1 = false;
+            answeredQuestions.q2 = false;
+            answeredQuestions.q3 = false;
+            answeredQuestions.q4 = false;
+            currentPage = 'date';
+
+            // 清空纸屑
+            document.getElementById('confettiContainer').innerHTML = '';
+
+            // 重置所有选项按钮
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('correct', 'wrong', 'highlight-correct', 'disabled',
+                'disabled-highlight');
+                btn.style.pointerEvents = '';
+                btn.style.transform = '';
+            });
+
+            // 清空所有反馈区
+            document.querySelectorAll('.feedback-area').forEach(area => {
+                area.innerHTML = '';
+            });
+
+            // 重置日期输入
+            const dateInput = document.getElementById('dateInput');
+            if (dateInput) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.value = yyyy + '-' + mm + '-' + dd;
+                dateInput.style.borderColor = '#FDE68A';
+                dateInput.style.boxShadow = '';
+            }
+
+            // 回到日期页
+            showPage('date');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============ 初始化 ============
+        document.addEventListener('DOMContentLoaded', () => {
+            // 确保日期页面默认显示
+            showPage('date');
+            // 预填今日日期
+            const dateInput = document.getElementById('dateInput');
+            if (dateInput) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.value = yyyy + '-' + mm + '-' + dd;
+            }
+        });
+    </script>
+</body>
+</html>
